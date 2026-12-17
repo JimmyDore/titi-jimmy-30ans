@@ -9,7 +9,8 @@ services:
     depends_on:
       - titijimmy-api
     networks:
-      - ravetycoon_default
+      - default
+      - edge
 
   titijimmy-api:
     build:
@@ -26,13 +27,15 @@ services:
     volumes:
       - titijimmy-data:/data
     networks:
-      - ravetycoon_default
+      - default
 
 volumes:
   titijimmy-data:
 
-# Le réseau appartient au stack RaveTycoon, qui héberge le seul Caddy de la
-# machine (et le seul conteneur qui publie 80/443).
+# web rejoint `edge`, le réseau externe du Caddy partagé (seul conteneur qui
+# publie 80/443) ; l'API reste sur le réseau privé du projet, où nginx la
+# joint sous le nom titijimmy-api.
 networks:
-  ravetycoon_default:
+  default:
+  edge:
     external: true
