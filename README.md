@@ -167,10 +167,10 @@ Push sur `main` → GitHub Actions → SSH sur le VPS Hetzner → `git pull` +
 `docker compose up -d --build` → health check sur le domaine.
 
 Deux conteneurs (`titijimmy-web` nginx, `titijimmy-api` Node), aucun port
-publié : le seul Caddy de la machine (stack RaveTycoon) sert de reverse proxy
-et gère le TLS. **La route du domaine vit dans `RaveTycoon/deploy/Caddyfile`**,
-pas ici — une modification faite à la main sur le serveur serait écrasée au
-prochain déploiement de RaveTycoon.
+publié : le seul Caddy de la machine (stack edge de vps-infra) sert de reverse
+proxy et gère le TLS. **La route du domaine vit dans `deploy/site.caddy`**,
+installée par le déploiement après `caddy validate` ; une modification faite à
+la main sur le serveur serait écrasée au prochain déploiement.
 
 Secrets GitHub attendus : `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `ADMIN_CODE`.
 
